@@ -15,7 +15,7 @@ Por qué: amplía cobertura con mayor combinación de casos sin bloquear el fluj
 No automatizar: validaciones visuales/estéticas del badge, estilos de cards, orden por UI no funcional.<br>
 Por qué: son frágiles ante cambios de UI y aportan poco valor funcional.<br>
 -Flujo 2: Checkout con validaciones (campos obligatorios y errores)<br>
-Automatizar ahora: checkout con datos faltantes (First Name vacío, Last Name vacío, Postal Code vacío) validando mensaje de error y que no avance.
+Automatizar ahora: checkout con datos faltantes (First Name vacío, Last Name vacío, Postal Code vacío) validando mensaje de error y que no avance.<br>
 Por qué: validación crítica de reglas del negocio y control de errores, muy relevante en banca/retail.<br>
 Automatizar después: variaciones con espacios en blanco, combinaciones de campos vacíos, y casos válidos mínimos que permitan continuar.<br>
 Por qué: se cubren bordes sin aumentar demasiado el costo de mantenimiento.<br>
@@ -28,3 +28,10 @@ Automatizar después: “Reset App State” para validar que limpia el carrito y
 Por qué: son útiles para regresión y estabilidad del entorno de pruebas, pero no siempre bloquean la compra.<br>
 No automatizar: navegación hacia páginas externas (por ejemplo “About” si redirige fuera del sitio) o links que dependan de terceros.<br>
 Por qué: alta inestabilidad por dependencias externas y cambios fuera de control.<br>
+### 3. Indicar si sería: smoke, regresión o e2e <br>
+-Flujo 1: Carrito (gestión del carrito)<br>
+Es un Smoke Test porque valida una funcionalidad crítica previa al checkout y también un Regression Test al cubrir agregar/quitar y múltiples ítems.<br>
+-Flujo 2: Checkout con validaciones (campos obligatorios y errores)<br>
+Es un Regression Test porque valida reglas y mensajes de error que suelen romperse con cambios en formularios; y puede considerarse parte de un E2E cuando se encadena con compra completa.<br>
+-Flujo 3: Menú lateral (logout y reset app state)<br>
+Es un Smoke Test por el Logout (crítico) y un Regression Test por el “Reset App State” y navegación interna que puede afectarse con cambios frecuentes en UI.<br>
