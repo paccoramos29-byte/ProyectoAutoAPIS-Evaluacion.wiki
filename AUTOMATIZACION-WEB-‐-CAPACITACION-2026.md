@@ -7,7 +7,7 @@ Este flujo consiste en iniciar el proceso de compra y validar el comportamiento 
 -Flujo 3: Menú lateral (logout y reset app state)
 Este flujo consiste en interactuar con el menú hamburguesa (sidebar), validando el cierre de sesión (Logout), el retorno a inventario con “All Items” y el restablecimiento del estado de la app con “Reset App State” (por ejemplo, limpiar carrito y resetear botones de “Add to cart”).<br>
 ### 2.- Para cada uno, decidir ¿qué automatizar ahora / después / no? (y porqué)
--Flujo 1: Carrito (gestión del carrito)
+-Flujo 1: Carrito (gestión del carrito)<br>
 Automatizar ahora: agregar 1 producto al carrito desde inventario y validar badge = 1, ingreso a carrito y que el producto aparece con nombre y precio correctos.<br>
 Por qué: es parte crítica para poder comprar; si esto falla, el checkout pierde sentido.<br>
 Automatizar después: agregar varios productos, quitar desde inventario y desde carrito, y validar persistencia del carrito al navegar (ir a detalle y volver, volver al inventario, etc.).<br>
