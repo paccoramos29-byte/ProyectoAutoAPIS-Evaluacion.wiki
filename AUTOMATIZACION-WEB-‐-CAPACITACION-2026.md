@@ -14,17 +14,17 @@ Automatizar después: agregar varios productos, quitar desde inventario y desde 
 Por qué: amplía cobertura con mayor combinación de casos sin bloquear el flujo principal.<br>
 No automatizar: validaciones visuales/estéticas del badge, estilos de cards, orden por UI no funcional.<br>
 Por qué: son frágiles ante cambios de UI y aportan poco valor funcional.<br>
--Flujo 2: Checkout con validaciones (campos obligatorios y errores)
+-Flujo 2: Checkout con validaciones (campos obligatorios y errores)<br>
 Automatizar ahora: checkout con datos faltantes (First Name vacío, Last Name vacío, Postal Code vacío) validando mensaje de error y que no avance.
-Por qué: validación crítica de reglas del negocio y control de errores, muy relevante en banca/retail.
-Automatizar después: variaciones con espacios en blanco, combinaciones de campos vacíos, y casos válidos mínimos que permitan continuar.
-Por qué: se cubren bordes sin aumentar demasiado el costo de mantenimiento.
-No automatizar: pruebas exhaustivas de longitudes máximas, caracteres especiales para todos los campos, combinatorias masivas.
-Por qué: son muchas combinaciones y suelen cubrirse mejor con validaciones unitarias/contratos; alto costo y baja ganancia en demo.
--Flujo 3: Menú lateral (logout y reset app state)
-Automatizar ahora: Logout y validar retorno a login; adicionalmente validar que no se puede acceder a inventario sin sesión (por ejemplo, refrescar o volver atrás).
-Por qué: es crítico para control de sesión y seguridad básica.
-Automatizar después: “Reset App State” para validar que limpia el carrito y resetea el estado de los productos; “All Items” para volver a inventario.
-Por qué: son útiles para regresión y estabilidad del entorno de pruebas, pero no siempre bloquean la compra.
-No automatizar: navegación hacia páginas externas (por ejemplo “About” si redirige fuera del sitio) o links que dependan de terceros.
-Por qué: alta inestabilidad por dependencias externas y cambios fuera de control.
+Por qué: validación crítica de reglas del negocio y control de errores, muy relevante en banca/retail.<br>
+Automatizar después: variaciones con espacios en blanco, combinaciones de campos vacíos, y casos válidos mínimos que permitan continuar.<br>
+Por qué: se cubren bordes sin aumentar demasiado el costo de mantenimiento.<br>
+No automatizar: pruebas exhaustivas de longitudes máximas, caracteres especiales para todos los campos, combinatorias masivas.<br>
+Por qué: son muchas combinaciones y suelen cubrirse mejor con validaciones unitarias/contratos; alto costo y baja ganancia en demo.<br>
+-Flujo 3: Menú lateral (logout y reset app state)<br>
+Automatizar ahora: Logout y validar retorno a login; adicionalmente validar que no se puede acceder a inventario sin sesión (por ejemplo, refrescar o volver atrás).<br>
+Por qué: es crítico para control de sesión y seguridad básica.<br>
+Automatizar después: “Reset App State” para validar que limpia el carrito y resetea el estado de los productos; “All Items” para volver a inventario.<br>
+Por qué: son útiles para regresión y estabilidad del entorno de pruebas, pero no siempre bloquean la compra.<br>
+No automatizar: navegación hacia páginas externas (por ejemplo “About” si redirige fuera del sitio) o links que dependan de terceros.<br>
+Por qué: alta inestabilidad por dependencias externas y cambios fuera de control.<br>
